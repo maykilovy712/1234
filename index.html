@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 4 Meses de Namoro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a192f, #0c1e3e);
+            font-family: 'Montserrat', sans-serif;
+            color: #e6f1ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .night-sky {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        .container {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        .moon {
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #f9f3d5, #e6e0b8);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(249, 243, 213, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        .moon-crater {
+            position: absolute;
+            background-color: #d8d1a9;
+            border-radius: 50%;
+        }
+        .card {
+            background: rgba(16, 42, 92, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 149, 237, 0.3);
+            border-radius: 20px;
+            width: 100%;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #6495ed, #9370db, #6495ed);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #b0c4de;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(176, 196, 222, 0.5);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #87cefa;
+        }
+        .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+        }
+        .couple-container {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .couple-photo {
+            width: 280px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid rgba(100, 149, 237, 0.4);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #1e2a4a;
+        }
+        .couple-photo img {
+            width: auto;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+            margin: 0 auto;
+        }
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: center;
+            font-weight: 300;
+            padding: 0 20px;
+        }
+        .message p {
+            margin-bottom: 20px;
+        }
+        .signature {
+            text-align: right;
+            margin-top: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #b0c4de;
+        }
+        .hearts {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .heart {
+            color: #ff6b6b;
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+        }
+        .heart:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+        .heart:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        .date {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #87cefa;
+            font-style: italic;
+        }
+        @media (max-width: 600px) {
+            .card {
+                padding: 25px 15px;
+            }
+            .title {
+                font-size: 2.8rem;
+            }
+            .couple-photo {
+                width: 240px;
+                height: 170px;
+            }
+            .message {
+                font-size: 1rem;
+                padding: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="night-sky" id="nightSky"></div>
+    <div class="container">
+        <div class="moon">
+            <div class="moon-crater" style="width: 25px; height: 25px; top: 20%; left: 30%;"></div>
+            <div class="moon-crater" style="width: 15px; height: 15px; top: 40%; left: 60%;"></div>
+            <div class="moon-crater" style="width: 20px; height: 20px; top: 70%; left: 40%;"></div>
+        </div>
+        <div class="card">
+            <div class="header">
+                <h1 class="title">Feliz 4 Meses</h1>
+                <div class="subtitle"></div>
+            </div>
+            <div class="content">
+                <div class="couple-photo">
+                    <img src="disculp.jpg" alt="nós dois">
+                </div>
+            </div>
+            <div class="message">
+                <p>Meu amor,</p>
+                <p>Feliz 4 meses de namoro! Parece que foi ontem que tudo começou, e cada dia ao seu lado tem sido uma surpresa maravilhosa. Você tornou minha vida mais leve e feliz, e sou grato por ter a sorte de te conhecer.</p>
+                <p>Que nosso amor continue crescendo, se fortalecendo a cada dia e que a gente celebre essa data por muitos e muitos anos.</p>
+                <p>Eu Te Amo! 💖</p>
+                <div class="signature">Com todo meu amor</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Criar estrelas para o céu noturno
+        const nightSky = document.getElementById('nightSky');
+        const starCount = 150;
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 3 + 1;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const duration = Math.random() * 5 + 2;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${posX}%`;
+            star.style.top = `${posY}%`;
+            star.style.setProperty('--duration', `${duration}s`);
+            nightSky.appendChild(star);
+        }
+    </script>
+</body>
+</html>
